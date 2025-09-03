@@ -8,6 +8,7 @@ A Typst plugin providing easy access to developer-focused icons from the [devico
 #import "@preview/devicon:0.1.0": devicon
 
 #devicon("python-original")
+#devicon("lua-original", size: 42pt)
 ```
 
 ## What Icons Are Available?

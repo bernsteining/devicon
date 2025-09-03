@@ -7,17 +7,17 @@ svgs = [p for p in Path("icons").rglob("*") if p.is_file()]
 typst = "#let icons = (\n"
 
 for svg in svgs:
-    typst += f"\t{svg.stem}: image(\"{str(svg)}\"),\n"
+    typst += f"\t{svg.stem}: \"{str(svg)}\",\n"
 
 typst += ")\n"
 
 typst += """
-#let devicon(name) = {
-	if name in icons {
-		icons.at(name)
-	} else {
-		panic("Icon '" + name + "' not found in devicons")
-	}
+#let devicon(name, size: auto) = {
+  if name in icons {
+    image(icons.at(name), width: size)
+  } else {
+    panic("Icon '" + name + "' not found in devicon.")
+  }
 }"""
 
 print(typst)
